@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b16">
+<title>VORTEXX | عالمك الرقمي</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<header class="header">
+  <a href="#home" class="brand" aria-label="VORTEXX — الرئيسية"><span class="brand-mark">V</span><span>VORTEX<span class="accent">X</span></span></a>
+  <nav aria-label="التنقل"><a href="#home">الرئيسية</a><a href="#about">عن الموقع</a></nav>
+  <button class="settings" id="settingsButton" type="button" aria-haspopup="dialog"><span aria-hidden="true">⚙</span> الإعدادات</button>
+</header>
+<main>
+  <section id="home" class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> مساحتك الرقمية الخاصة</p>
+      <h1 dir="ltr">Enter the<br><strong>VORTEXX.</strong></h1>
+      <p class="lead">مرحباً بك في VORTEXX. مساحة رقمية بأسلوب عصري، بألوان تختارها أنت.</p>
+      <div class="actions">
+        <button class="primary" id="customizeButton" type="button">خصّص المظهر <span aria-hidden="true">↗</span></button>
+        <button class="secondary" id="shareButton" type="button">نسخ رابط الموقع</button>
+      </div>
+      <p class="status" id="shareStatus" role="status"></p>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="orbit orbit3"></div>
+      <div class="halo"></div><div class="vortex"><span>V</span></div>
+      <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
+    </div>
+  </section>
+  <section id="about" class="about">
+    <div class="section-heading"><h2>اجعله بطابعك</h2><p>مظهرك الخاص في كل زيارة.</p></div>
+    <div class="cards">
+      <article><span class="card-icon">◈</span><h3>ألوان بلا حدود</h3><p>اختر اللون الرئيسي والخلفية عبر الإعدادات.</p></article>
+      <article><span class="card-icon">⌁</span><h3>مظهر متجاوب</h3><p>واجهة تتكيف مع شاشة الكمبيوتر والهاتف.</p></article>
+      <article><span class="card-icon">◎</span><h3>إعدادات محفوظة</h3><p>تستعيد ألوانك تلقائياً عند العودة من المتصفح نفسه.</p></article>
+    </div>
+  </section>
+</main>
+<footer><span class="brand">VORTEX<span class="accent">X</span></span><span>© <span id="year"></span> VORTEXX</span></footer>
+<dialog id="settingsDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-heading"><h2 id="dialogTitle">إعدادات المظهر</h2><button class="close" id="closeButton" type="button" aria-label="إغلاق">×</button></div>
+  <p class="muted">اختر أحد الثيمات أو صمّم ألوانك الخاصة.</p>
+  <div class="presets" id="presets"></div>
+  <label class="color-row" for="accentPicker"><span>اللون الرئيسي</span><span class="picker"><code id="accentValue"></code><input type="color" id="accentPicker"></span></label>
+  <label class="color-row" for="backgroundPicker"><span>لون الخلفية</span><span class="picker"><code id="backgroundValue"></code><input type="color" id="backgroundPicker"></span></label>
+  <label class="color-row" for="motionToggle"><span>الحركة والتأثيرات</span><input type="checkbox" id="motionToggle"></label>
+  <div class="dialog-actions"><button class="secondary" id="resetButton" type="button">استعادة الافتراضي</button><button class="primary" id="saveButton" type="button">تم</button></div>
+  <p class="muted small" id="storageStatus" role="status">تُحفظ الاختيارات تلقائياً في هذا المتصفح.</p>
+</dialog>
+</body>
+</html>
