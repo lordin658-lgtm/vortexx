@@ -3,55 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b16">
-<title>VORTEXX | عالمك الرقمي</title>
+<meta name="theme-color" content="#0b101c">
+<title>VORTEXX</title>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"></div>
-<header class="header">
-  <a href="#home" class="brand" aria-label="VORTEXX — الرئيسية"><span class="brand-mark">V</span><span>VORTEX<span class="accent">X</span></span></a>
-  <nav aria-label="التنقل"><a href="#home">الرئيسية</a><a href="#about">عن الموقع</a></nav>
-  <button class="settings" id="settingsButton" type="button" aria-haspopup="dialog"><span aria-hidden="true">⚙</span> الإعدادات</button>
-</header>
-<main>
-  <section id="home" class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span></span> مساحتك الرقمية الخاصة</p>
-      <h1 dir="ltr">Enter the<br><strong>VORTEXX.</strong></h1>
-      <p class="lead">مرحباً بك في VORTEXX. مساحة رقمية بأسلوب عصري، بألوان تختارها أنت.</p>
-      <div class="actions">
-        <button class="primary" id="customizeButton" type="button">خصّص المظهر <span aria-hidden="true">↗</span></button>
-        <button class="secondary" id="shareButton" type="button">نسخ رابط الموقع</button>
-      </div>
-      <p class="status" id="shareStatus" role="status"></p>
+<header class="topbar">
+  <div class="shell header-inner">
+    <a class="brand" href="#home" aria-label="VORTEXX الرئيسية"><span class="brand-symbol">V</span><span>VORTEX<span class="accent">X</span></span></a>
+    <nav aria-label="القائمة الرئيسية"><a href="#home">الرئيسية</a><a href="#workspace">مساحتي</a><a href="#tools">الأدوات</a></nav>
+    <div class="header-actions">
+      <button class="button subtle command-trigger" id="commandButton" type="button" title="فتح الأوامر"><span aria-hidden="true">⌕</span> الأوامر <kbd>Ctrl K</kbd></button>
+      <button class="icon-button" id="settingsButton" type="button" aria-label="الإعدادات" title="الإعدادات">⚙</button>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="orbit orbit3"></div>
-      <div class="halo"></div><div class="vortex"><span>V</span></div>
-      <div class="spark s1"></div><div class="spark s2"></div><div class="spark s3"></div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="intro"><span></span> مساحتك الرقمية</p>
+      <h1 dir="ltr">Own your<br><strong>VORTEXX.</strong></h1>
+      <p class="lead">مكان واحد لأفكارك وأدواتك ومظهرك الخاص. غيّر الثيم، اكتب ملاحظاتك، واستخدم كل شيء بأوامر سريعة.</p>
+      <div class="actions">
+        <button class="button primary" id="customizeButton" type="button">خصّص مظهرك <span aria-hidden="true">↖</span></button>
+        <a class="button subtle" href="#workspace">استكشف المساحة <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-grid"></div><div class="halo"></div>
+      <div class="ring ring-outer"></div><div class="ring ring-dashed"></div>
+      <div class="ring ring-tilt one"></div><div class="ring ring-tilt two"></div>
+      <div class="core"><div class="core-inner"><span>V</span></div></div>
+      <div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div><div class="orbit-dot dot-three"></div>
+      <div class="art-label" dir="ltr">VORTEXX / YOUR SPACE</div>
     </div>
   </section>
-  <section id="about" class="about">
-    <div class="section-heading"><h2>اجعله بطابعك</h2><p>مظهرك الخاص في كل زيارة.</p></div>
-    <div class="cards">
-      <article><span class="card-icon">◈</span><h3>ألوان بلا حدود</h3><p>اختر اللون الرئيسي والخلفية عبر الإعدادات.</p></article>
-      <article><span class="card-icon">⌁</span><h3>مظهر متجاوب</h3><p>واجهة تتكيف مع شاشة الكمبيوتر والهاتف.</p></article>
-      <article><span class="card-icon">◎</span><h3>إعدادات محفوظة</h3><p>تستعيد ألوانك تلقائياً عند العودة من المتصفح نفسه.</p></article>
+  <section id="workspace" class="section">
+    <div class="section-heading reveal"><div><h2>مساحتي</h2><p>أدواتك اليومية، قريبة منك.</p></div><span class="date" id="date"></span></div>
+    <div class="workspace-grid">
+      <article class="panel clock-panel reveal">
+        <h3>الوقت المحلي</h3><div class="clock" id="clock" dir="ltr">--:--</div><p id="day"></p>
+        <div class="clock-decoration" aria-hidden="true"></div>
+      </article>
+      <article class="panel notes-panel reveal">
+        <div class="panel-title"><h3>ملاحظاتي</h3><span class="muted" id="noteStatus" role="status"></span></div>
+        <textarea id="notes" placeholder="اكتب أفكارك هنا..." aria-label="ملاحظاتي الشخصية" maxlength="10000"></textarea>
+        <div class="panel-footer"><span class="muted" id="noteCount">0 / 10000</span><button class="text-button" type="button" id="clearNotes">مسح الملاحظات</button></div>
+      </article>
+    </div>
+  </section>
+  <section id="tools" class="section">
+    <div class="section-heading reveal"><div><h2>أدوات سريعة</h2><p>تحكم بموقعك بلمسة واحدة.</p></div><button id="allCommands" class="text-button" type="button">عرض كل الأوامر ←</button></div>
+    <div class="tools-grid">
+      <button class="tool-card panel reveal" id="themeTool" type="button"><span class="tool-icon">◈</span><span><strong>اختيار الثيم</strong><small>خصص الألوان</small></span><span class="tool-arrow">↖</span></button>
+      <button class="tool-card panel reveal" id="randomTheme" type="button"><span class="tool-icon">⤨</span><span><strong>لون عشوائي</strong><small>جرّب مظهراً آخر</small></span><span class="tool-arrow">↖</span></button>
+      <button class="tool-card panel reveal" id="motionTool" type="button" aria-pressed="true"><span class="tool-icon">⌁</span><span><strong>التأثيرات</strong><small id="motionLabel">الحركة مفعّلة</small></span><span class="tool-arrow">↖</span></button>
+      <button class="tool-card panel reveal" id="shareButton" type="button"><span class="tool-icon">↗</span><span><strong>مشاركة الموقع</strong><small>نسخ الرابط</small></span><span class="tool-arrow">↖</span></button>
+      <button class="tool-card panel reveal" id="fullscreenButton" type="button"><span class="tool-icon">⛶</span><span><strong>ملء الشاشة</strong><small id="fullscreenLabel">تفعيل</small></span><span class="tool-arrow">↖</span></button>
+      <button class="tool-card panel reveal" id="resetTool" type="button"><span class="tool-icon">↻</span><span><strong>استعادة المظهر</strong><small>الثيم الافتراضي</small></span><span class="tool-arrow">↖</span></button>
     </div>
   </section>
 </main>
-<footer><span class="brand">VORTEX<span class="accent">X</span></span><span>© <span id="year"></span> VORTEXX</span></footer>
-<dialog id="settingsDialog" aria-labelledby="dialogTitle">
-  <div class="dialog-heading"><h2 id="dialogTitle">إعدادات المظهر</h2><button class="close" id="closeButton" type="button" aria-label="إغلاق">×</button></div>
-  <p class="muted">اختر أحد الثيمات أو صمّم ألوانك الخاصة.</p>
-  <div class="presets" id="presets"></div>
+<footer class="shell footer"><a class="brand footer-brand" href="#home">VORTEX<span class="accent">X</span></a><span>© <span id="year"></span> VORTEXX</span><a href="#home">العودة للأعلى ↑</a></footer>
+<div id="toast" role="status" class="toast" aria-live="polite"></div>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="dialog-heading"><h2 id="settingsTitle">إعدادات المظهر</h2><button class="icon-button" id="closeSettings" type="button" aria-label="إغلاق">×</button></div>
+  <p class="muted">اختر الثيم أو خصّص ألوانك.</p>
+  <div id="presets" class="presets"></div>
   <label class="color-row" for="accentPicker"><span>اللون الرئيسي</span><span class="picker"><code id="accentValue"></code><input type="color" id="accentPicker"></span></label>
-  <label class="color-row" for="backgroundPicker"><span>لون الخلفية</span><span class="picker"><code id="backgroundValue"></code><input type="color" id="backgroundPicker"></span></label>
-  <label class="color-row" for="motionToggle"><span>الحركة والتأثيرات</span><input type="checkbox" id="motionToggle"></label>
-  <div class="dialog-actions"><button class="secondary" id="resetButton" type="button">استعادة الافتراضي</button><button class="primary" id="saveButton" type="button">تم</button></div>
-  <p class="muted small" id="storageStatus" role="status">تُحفظ الاختيارات تلقائياً في هذا المتصفح.</p>
+  <label class="color-row" for="backgroundPicker"><span>الخلفية</span><span class="picker"><code id="backgroundValue"></code><input type="color" id="backgroundPicker"></span></label>
+  <label class="color-row" for="motionToggle"><span>تشغيل الحركة</span><input type="checkbox" id="motionToggle"></label>
+  <p class="muted small" id="storageStatus" role="status"></p>
+  <div class="dialog-actions"><button type="button" class="button subtle" id="resetButton">إعادة الضبط</button><button type="button" class="button primary" id="saveButton">تم</button></div>
+</dialog>
+<dialog id="commandsDialog" aria-labelledby="commandsTitle">
+  <div class="dialog-heading"><h2 id="commandsTitle">الأوامر السريعة</h2><button id="closeCommands" class="icon-button" type="button" aria-label="إغلاق">×</button></div>
+  <label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="commandSearch" placeholder="ابحث عن أمر..." aria-label="ابحث عن أمر" autocomplete="off"></label>
+  <div id="commandList" class="command-list"></div>
+  <p class="muted small"><kbd>↑</kbd> <kbd>↓</kbd> للتنقل · <kbd>Enter</kbd> للتنفيذ · <kbd>Esc</kbd> للإغلاق</p>
 </dialog>
 </body>
 </html>
